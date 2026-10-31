@@ -1,0 +1,236 @@
+5<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Kendra ♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+    :root {
+      --rose: #e8799b;
+      --pink: #f7b8ca;
+      --cream: #fff8f8;
+      --wine: #76394e;
+      --soft: #fff0f4;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--wine);
+      background:
+        radial-gradient(ellipse at 10% 10%, #ffe0e9 0, transparent 34%),
+        radial-gradient(ellipse at 90% 85%, #f9dce7 0, transparent 35%),
+        linear-gradient(145deg, #fffafa, #fff0f5);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .heart {
+      position: absolute;
+      bottom: -70px;
+      color: var(--rose);
+      opacity: .28;
+      animation: float-up linear infinite;
+      filter: drop-shadow(0 4px 7px #e8799b20);
+    }
+    @keyframes float-up {
+      0% { transform: translateY(0) rotate(0deg) scale(.8); opacity: 0; }
+      12% { opacity: .34; }
+      85% { opacity: .24; }
+      100% { transform: translateY(-115vh) rotate(28deg) scale(1.2); opacity: 0; }
+    }
+
+    .sparkle {
+      position: fixed;
+      color: #d99aaf;
+      opacity: .6;
+      font-size: 18px;
+      animation: twinkle 2.5s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes twinkle { from { opacity: .25; transform: scale(.8) rotate(-10deg); } to { opacity: .8; transform: scale(1.15) rotate(12deg); } }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(900px, calc(100% - 30px));
+      margin: 0 auto;
+      padding: 42px 0 55px;
+    }
+    .hero {
+      text-align: center;
+      padding: 52px 20px 38px;
+      border: 1px solid #f3cbd7;
+      border-radius: 30px;
+      background: #ffffffb8;
+      box-shadow: 0 18px 55px #a94d6b13;
+      backdrop-filter: blur(8px);
+      position: relative;
+      overflow: hidden;
+    }
+    .tiny-label {
+      display: inline-block;
+      padding: 8px 15px;
+      border: 1px solid #f0c4d1;
+      border-radius: 999px;
+      color: #a85a75;
+      background: #fff7fa;
+      letter-spacing: 2px;
+      font-size: .72rem;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(3rem, 9vw, 5.5rem);
+      margin: 22px 0 10px;
+      line-height: 1.05;
+      color: #b84f73;
+    }
+    .subtitle {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      color: #986174;
+      margin: 0 auto;
+      max-width: 500px;
+    }
+    .ornament { margin-top: 25px; color: #d77f9b; letter-spacing: 9px; font-size: 1.25rem; }
+    .scroll-note { font-size: .83rem; color: #ad7b8b; margin-top: 26px; }
+
+    .letter {
+      margin-top: 28px;
+      padding: clamp(24px, 5vw, 52px);
+      border-radius: 26px;
+      border: 1px solid #f4d5de;
+      background: #fffdfdcc;
+      box-shadow: 0 14px 40px #a94d6b0d;
+      line-height: 1.95;
+      font-size: 1.02rem;
+      position: relative;
+    }
+    .letter::before, .letter::after {
+      content: '♡';
+      position: absolute;
+      color: #e6a0b5;
+      font-size: 2rem;
+      background: #fff9fb;
+      padding: 0 8px;
+    }
+    .letter::before { top: -19px; left: 28px; }
+    .letter::after { bottom: -20px; right: 28px; }
+    .letter p { margin: 0 0 22px; }
+    .letter p:last-child { margin-bottom: 0; }
+    .letter .opening {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      color: #b84f73;
+      margin-bottom: 22px;
+    }
+    .signature {
+      text-align: center;
+      margin: 35px 0 10px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      color: #b84f73;
+    }
+    .signature span { display: block; font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 1.5rem; margin-top: 9px; letter-spacing: 8px; }
+    footer { text-align: center; color: #b18091; font-size: .8rem; padding: 25px 10px 0; }
+    .back-top {
+      display: block;
+      margin: 28px auto 0;
+      width: fit-content;
+      border: 1px solid #eab9c9;
+      border-radius: 999px;
+      padding: 11px 19px;
+      color: #a34f6d;
+      background: #fff8fa;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+    }
+    .back-top:hover { transform: translateY(-3px); background: #ffeaf1; }
+
+    @media (max-width: 520px) {
+      main { width: min(100% - 20px, 900px); padding-top: 15px; }
+      .hero { padding: 42px 16px 30px; border-radius: 23px; }
+      .letter { border-radius: 20px; line-height: 1.85; font-size: .97rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="floating-hearts" aria-hidden="true"></div>
+  <span class="sparkle" style="top:12%;left:7%">✧</span>
+  <span class="sparkle" style="top:29%;right:8%;animation-delay:.8s">✦</span>
+  <span class="sparkle" style="top:61%;left:4%;animation-delay:1.2s">✧</span>
+  <span class="sparkle" style="top:78%;right:6%;animation-delay:.4s">✦</span>
+
+  <main id="topo">
+    <header class="hero">
+      <span class="tiny-label">uma cartinha feita com carinho</span>
+      <h1>Para Kendra ♡</h1>
+      <p class="subtitle">Algumas pessoas chegam devagar e, sem perceber, tornam tudo um pouquinho mais bonito.</p>
+      <div class="ornament">♡ ✧ ♡</div>
+      <p class="scroll-note">deslize para ler a cartinha ↓</p>
+    </header>
+
+    <article class="letter">
+      <p class="opening">Kendra, ♡</p>
+
+      <p>É estranho pensar que te conheço há tão pouco tempo e, ainda assim, sinto como se houvesse algo em você que já me fosse familiar. É como se eu tivesse encontrado uma parte de mim que permaneceu desconhecida durante tanto tempo, um outro lado da minha própria existência que eu ainda não havia tido a oportunidade de conhecer. E eu sinto isso de verdade. Não sei explicar exatamente o que acontece, nem encontrar palavras que traduzam essa sensação por completo, mas existe algo na sua maneira de ser que me faz sentir uma conexão diferente de tudo aquilo a que estava acostumado. É um sentimento novo, uma sensação que ainda estou aprendendo a compreender, e talvez seja justamente isso que a torne tão especial.</p>
+
+      <p>Você se parece comigo em tantas coisas que, às vezes, chega a ser estranho perceber. É como olhar para um reflexo que não reproduz apenas a minha imagem, mas também algumas das minhas maneiras de pensar, sentir e enxergar o mundo. E o mais curioso é que, mesmo sendo tão parecidos em determinados aspectos, você ainda consegue me apresentar coisas novas, perspectivas que eu talvez nunca tivesse considerado e sensações que eu não sabia que poderia experimentar. É como se, ao conhecer você, eu também estivesse descobrindo partes de mim mesmo. E acho isso uma das coisas mais bonitas que uma conexão entre duas pessoas pode proporcionar: a possibilidade de conhecer alguém e, ao mesmo tempo, aprender um pouco mais sobre si próprio.</p>
+
+      <p>Até as pequenas coisas que você faz acabam se tornando especiais para mim. O jeito como você fala, as figurinhas que manda, as suas expressões, a maneira como lida com as situações e até o modo como conversa comigo. Talvez, para outras pessoas, sejam apenas detalhes cotidianos, coisas pequenas que passam despercebidas em meio à correria dos dias. Mas, para mim, são justamente esses detalhes que tornam alguém memorável. Porque, no fim, não são apenas as grandes declarações ou os acontecimentos extraordinários que aproximam duas pessoas, mas também essas pequenas particularidades que, sem percebermos, começam a fazer parte dos nossos dias.</p>
+
+      <p>Eu também sempre tive uma tendência a manter certa distância emocional, um receio de me aproximar demais e acabar me tornando vulnerável. Sempre existiu em mim essa maneira mais evitativa de lidar com os sentimentos, como se manter uma parte de mim protegida fosse a forma mais segura de atravessar as relações. Entretanto, é curioso perceber como você, mesmo sem necessariamente tentar, conseguiu despertar em mim uma vontade diferente. Uma vontade de me aproximar, de conversar mais, de conhecer você para além daquilo que já conheço e de permitir que uma conexão se desenvolva naturalmente. Não significa que todas as minhas dificuldades tenham desaparecido, mas significa que, com você, tenho sentido vontade de experimentar algo diferente, sem deixar que o medo de me aproximar seja maior do que a oportunidade de conhecer alguém especial.</p>
+
+      <p>E eu não quero apressar as coisas, Kendra. Quero conhecer você aos poucos, descobrir suas particularidades, compreender seus silêncios, ouvir suas histórias e aprender sobre as coisas que fazem seus olhos brilharem. Quero conhecer não apenas os seus dias bons, mas também compreender você nos dias em que não estiver tão bem. Quero que a nossa conexão seja construída com sinceridade, confiança e reciprocidade, sem que nenhum de nós precise fingir ser alguém diferente daquilo que realmente é.</p>
+
+      <p>Espero me tornar alguém em quem você possa confiar, uma pessoa com quem você se sinta confortável para conversar, compartilhar seus pensamentos e ser você mesma sem receio de ser julgada. Quero estar aqui para ajudar quando for possível, para torcer pelas suas conquistas e para lembrar você das suas qualidades quando, por algum motivo, acabar se esquecendo delas. E espero que você também se sinta livre para me conhecer, porque, assim como desejo descobrir quem você é, também gostaria que pudesse conhecer as partes de mim que nem sempre consigo mostrar às pessoas.</p>
+
+      <p>Talvez eu ainda não saiba explicar o que torna essa conexão tão diferente, e talvez nem precise encontrar uma definição para tudo agora. Algumas coisas são bonitas justamente porque se desenvolvem antes mesmo de conseguirmos compreendê-las por inteiro. Por enquanto, fico feliz por ter conhecido você e pela possibilidade de construir algo verdadeiro a partir desse encontro. Afinal, entre tantas pessoas que passam pelas nossas vidas sem deixar grandes marcas, é raro encontrar alguém que desperte essa vontade genuína de permanecer por perto e conhecer cada vez mais.</p>
+
+      <p>Espero que a gente ainda tenha muitas conversas, muitas risadas, muitas figurinhas aleatórias e inúmeras pequenas lembranças para guardar. Espero conhecer cada vez mais o seu mundo e permitir que você conheça o meu também. E, independentemente do que o tempo nos reserve, quero que saiba que admiro a pessoa que você é e que torço sinceramente pela sua felicidade.</p>
+
+      <p>Enfim, Kendra, eu só queria que você soubesse disso. Você chegou há pouco tempo, mas já despertou em mim uma sensação que não consigo simplesmente ignorar ou resumir em algumas palavras. É algo novo, inesperado e bonito, que quero compreender com calma, sem pressa e sem precisar forçar nenhuma definição. Espero que possamos construir uma conexão forte, daquelas que encontram espaço para crescer naturalmente, com carinho, respeito e sinceridade.</p>
+
+      <p>Um beijão, Kendra. Espero que você nunca se esqueça do quanto é especial e que a vida lhe permita enxergar em si mesma toda a beleza que eu já consigo perceber em você. ♡</p>
+    </article>
+
+    <div class="signature">com carinho, para você<span>♡ ✧ ♡</span></div>
+    <a class="back-top" href="#topo">voltar ao começo ↑</a>
+    <footer>feito com carinho, especialmente para Kendra ♡</footer>
+  </main>
+
+  <script>
+    const container = document.getElementById('floating-hearts');
+    const symbols = ['♡', '♥', 'ღ', '୨୧'];
+    for (let i = 0; i < 24; i++) {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.fontSize = (14 + Math.random() * 25) + 'px';
+      heart.style.animationDuration = (10 + Math.random() * 13) + 's';
+      heart.style.animationDelay = (-Math.random() * 20) + 's';
+      container.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
